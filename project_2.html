@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Счётчик</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460, #533483);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .title {
+            color: #ffffff;
+            font-size: 2.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+            letter-spacing: 2px;
+        }
+
+        .counter-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .result {
+            width: 120px;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            background-color: red;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.3s ease;
+            user-select: none;
+        }
+
+        .btn {
+            width: 70px;
+            height: 70px;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            background: linear-gradient(145deg, #e94560, #c23152, #89253e);
+            box-shadow: 0 4px 12px rgba(233, 69, 96, 0.4);
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(233, 69, 96, 0.6);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+
+        .btn-minus {
+            background: linear-gradient(145deg, #0f3460, #1a5276, #1b4f72);
+            box-shadow: 0 4px 12px rgba(15, 52, 96, 0.5);
+        }
+
+        .btn-minus:hover:not(:disabled) {
+            box-shadow: 0 6px 20px rgba(15, 52, 96, 0.7);
+        }
+
+        .btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            transform: none;
+            filter: grayscale(60%);
+        }
+
+        .message {
+            min-height: 40px;
+            padding: 10px 25px;
+            font-size: 1.1rem;
+            color: #ffffff;
+            text-align: center;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            visibility: hidden;
+            opacity: 0;
+        }
+
+        .message.visible {
+            visibility: visible;
+            opacity: 1;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            box-shadow: 0 4px 15px rgba(238, 90, 36, 0.5);
+            animation: pulse 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to   { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Счётчик</h1>
+
+        <div class="counter-wrapper">
+            <button id="btn-minus" class="btn btn-minus">−</button>
+            <div id="result" class="result">0</div>
+            <button id="btn-plus" class="btn btn-plus">+</button>
+        </div>
+
+        <div id="message" class="message"></div>
+    </div>
+
+    <script>
+        const btnPlus = document.getElementById('btn-plus');
+        const btnMinus = document.getElementById('btn-minus');
+        const resultDisplay = document.getElementById('result');
+        const messageBox = document.getElementById('message');
+
+        let counter = 0;
+        const MAX_VALUE = 10;
+        const MIN_VALUE = -10;
+
+        function updateUI() {
+            resultDisplay.textContent = counter;
+
+            if (counter > 0) {
+                resultDisplay.style.backgroundColor = 'yellow';
+            } else if (counter < 0) {
+                resultDisplay.style.backgroundColor = 'green';
+            } else {
+                resultDisplay.style.backgroundColor = 'red';
+            }
+
+            btnPlus.disabled = (counter >= MAX_VALUE);
+            btnMinus.disabled = (counter <= MIN_VALUE);
+
+            if (counter === MAX_VALUE || counter === MIN_VALUE) {
+                messageBox.textContent = 'Вы достигли экстремального значения!';
+                messageBox.classList.add('visible');
+            } else {
+                messageBox.textContent = '';
+                messageBox.classList.remove('visible');
+            }
+        }
+
+        btnPlus.addEventListener('click', function () {
+            if (counter < MAX_VALUE) {
+                counter++;
+                updateUI();
+            }
+        });
+
+        btnMinus.addEventListener('click', function () {
+            if (counter > MIN_VALUE) {
+                counter--;
+                updateUI();
+            }
+        });
+
+        updateUI();
+    </script>
+</body>
+</html>
